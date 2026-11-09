@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    (() => {
+      let theme = null, lang = null;
+      try { theme = localStorage.getItem('theme'); lang = localStorage.getItem('lang'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (lang !== 'en' && lang !== 'es') lang = 'es';
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.lang = lang;
+    })();
+  </script>
+  <meta name="theme-color" content="#fafafa" data-theme-color>
+  <meta name="color-scheme" content="light dark">
+  <title>Sobre mí — Agustín Rodríguez</title>
+  <meta name="description" content="Agustín Rodríguez es Tech Lead Full Stack en Campohelios. Diseña, construye y dirige el software que usa la empresa." data-i18n-meta="meta.about">
+  <meta name="author" content="Agustín Rodríguez Aguilar">
+  <link rel="canonical" href="https://agustinrodriguez.es/about/">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://agustinrodriguez.es/about/">
+  <meta property="og:title" content="Sobre mí — Agustín Rodríguez">
+  <meta property="og:description" content="Tech Lead Full Stack en Campohelios. Huelva, España.">
+  <meta property="og:image" content="../img/retrato.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233d35ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+  <header class="nav">
+    <nav class="nav-links" aria-label="Secciones" data-i18n-aria="nav.sections">
+      <a href="../" data-i18n="nav.work">Trabajo</a>
+      <a href="./" aria-current="page" data-i18n="nav.about">Sobre mí</a>
+      <a href="../cv.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">Currículum</a>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="nav.lang">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="orb" type="button" data-theme-toggle aria-label="Cambiar a modo oscuro" title="Tema"></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div>
+          <h1 id="about-title" data-i18n="about.title">Sobre mí</h1>
+          <p data-i18n-html="about.p1">Agustín Rodríguez es Tech Lead Full Stack en <em>Campohelios</em>. Diseña, construye y dirige el software que usa la empresa: la arquitectura, el modelo de datos, el desarrollo y cada versión que llega a producción.</p>
+          <p data-i18n="about.p2">Dirige a un equipo de desarrollo. Planifica el trabajo, revisa cada cambio y mantiene el modelo coherente. Le interesa el problema completo: qué necesita el negocio, cómo estructurar el software sin complejidad artificial y cómo operarlo cuando ya lo usa la empresa.</p>
+          <p data-i18n="about.p3">Se formó en Ingeniería Informática en la Universidad de Huelva, después de ciclos de desarrollo de aplicaciones web y de sistemas y redes. Vive en Huelva y trabaja en remoto.</p>
+          <p data-i18n-html="about.p4">Escríbeme a <a href="mailto:agusmatic21@gmail.com">agusmatic21@gmail.com</a> o en <a href="https://www.linkedin.com/in/agustin-rodriguez-aguilar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+          <ul class="edu">
+            <li><b data-i18n="edu.1t">Ingeniería Informática</b> · <span data-i18n="edu.1p">ETSI, Universidad de Huelva</span></li>
+            <li data-i18n="edu.2">Desarrollo de Aplicaciones Web</li>
+            <li data-i18n="edu.3">Sistemas Microinformáticos y Redes</li>
+          </ul>
+          <h2 data-i18n="rec.title">Reconocimientos</h2>
+          <ul class="edu">
+            <li>
+              <b data-i18n="rec.scien.title">1.er Premio — ScienCity 2024</b>
+              <span class="edu-place" data-i18n="rec.scien.place">Innovación en Smart Cities, Universidad de Huelva</span>
+              <p class="edu-note" data-i18n="rec.scien.body">Sistema inteligente de optimización de rutas, predicción de congestión y análisis del impacto del tráfico en la seguridad y calidad de vida urbana.</p>
+            </li>
+          </ul>
+          <h2 data-i18n="conf.title">Conferencias visitadas</h2>
+          <ul class="edu">
+            <li><b>Biznaga 2026</b> · <span data-i18n="conf.malaga">Málaga, España</span></li>
+            <li><b>Huelva Summit 2026</b> · <span data-i18n="conf.huelva">Huelva, España</span></li>
+            <li><b data-i18n="conf.cyber.title">Congreso de Ciberseguridad de Andalucía 2022</b> · <span data-i18n="conf.malaga">Málaga, España</span></li>
+          </ul>
+        </div>
+        <figure>
+          <div class="portrait">
+            <img src="../img/retrato.jpg" alt="Retrato de Agustín Rodríguez" width="1200" height="1200" data-i18n-alt="about.photo">
+          </div>
+          <figcaption class="portrait-note" data-i18n="about.place">Huelva, España</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span data-year>2026</span> Agustín Rodríguez Aguilar</span>
+    <nav aria-label="Enlaces" data-i18n-aria="nav.links">
+      <a href="https://github.com/CodesInfinity" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/agustin-rodriguez-aguilar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/imcodesinfinity" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="../cv.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">Currículum</a>
+    </nav>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>
