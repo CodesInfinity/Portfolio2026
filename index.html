@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      (() => {
+        let theme = null
+        let lang = null
+        try {
+          theme = localStorage.getItem('theme')
+          lang = localStorage.getItem('lang')
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        if (lang !== 'en' && lang !== 'es') lang = 'es'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.lang = lang
+        const meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e0e10' : '#ffffff')
+      })()
+    </script>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Agustín Rodríguez — Tech Lead & Full Stack Engineer</title>
+    <meta
+      name="description"
+      content="Agustín Rodríguez, Tech Lead & Full Stack Engineer. Diseño y dirijo software que mueve empresas."
+    />
+    <meta name="author" content="Agustín Rodríguez Aguilar" />
+    <link rel="canonical" href="https://agustinrodriguez.es/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://agustinrodriguez.es/" />
+    <meta property="og:title" content="Agustín Rodríguez — Tech Lead & Full Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Tech Lead & Full Stack Engineer en Campohelios. Arquitectura, producto y software en producción."
+    />
+    <meta property="og:image" content="https://agustinrodriguez.es/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://agustinrodriguez.es/og.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Agustín Rodríguez Aguilar",
+        "jobTitle": "Tech Lead & Full Stack Engineer",
+        "worksFor": { "@type": "Organization", "name": "Campohelios SL" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Huelva", "addressCountry": "ES" },
+        "url": "https://agustinrodriguez.es/",
+        "email": "mailto:agusmatic21@gmail.com",
+        "sameAs": [
+          "https://github.com/CodesInfinity",
+          "https://www.linkedin.com/in/agustin-rodriguez-aguilar/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
