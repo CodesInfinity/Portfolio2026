@@ -31,6 +31,7 @@ export function CasePage() {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6 6 18" />
         </svg>
+        <span className="case-close__label">{copy.navWork}</span>
       </Link>
       <article className={`case p-${item.preview}`}>
         <header className="case-hero">
@@ -65,10 +66,7 @@ export function CasePage() {
           </div>
           <div>
             <dt>{copy.outcome}</dt>
-            <dd>
-              {item.metrics[0]?.value ?? t(item.result, locale)}
-              {/* TODO: añadir métrica real */}
-            </dd>
+            <dd>{item.metrics[0]?.value ?? t(item.result, locale)}</dd>
           </div>
         </dl>
 
@@ -79,32 +77,59 @@ export function CasePage() {
           </button>
         </figure>
 
+        <section className="case-meta" aria-label={copy.stack}>
+          <div>
+            <p className="case-chapter__eyebrow">{copy.flow}</p>
+            <ol className="case-flow">
+              {item.flow.map((step) => (
+                <li key={t(step, locale)}>{t(step, locale)}</li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <p className="case-chapter__eyebrow">{copy.stack}</p>
+            <ul className="case-stack">
+              {item.stack.map((entry) => (
+                <li key={entry}>{entry}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="case-section" id="context">
           <p className="case-chapter__eyebrow">{copy.context}</p>
           <div>
             <h2 className="case-chapter__title">{t(item.contextTitle, locale)}</h2>
-            <p>{t(item.summary, locale)}</p>
+            {item.contextBody.map((paragraph) => (
+              <p key={t(paragraph, locale)}>{t(paragraph, locale)}</p>
+            ))}
           </div>
         </section>
         <section className="case-section" id="problem">
           <p className="case-chapter__eyebrow">{copy.problem}</p>
           <div>
             <h2 className="case-chapter__title">{t(item.problemTitle, locale)}</h2>
-            <p>{t(item.problem, locale)}</p>
+            {item.problemBody.map((paragraph) => (
+              <p key={t(paragraph, locale)}>{t(paragraph, locale)}</p>
+            ))}
           </div>
         </section>
         <section className="case-section" id="decision">
           <p className="case-chapter__eyebrow">{copy.decision}</p>
           <div>
             <h2 className="case-chapter__title">{t(item.decisionTitle, locale)}</h2>
-            <p>{t(item.decision, locale)}</p>
+            {item.decisionBody.map((paragraph) => (
+              <p key={t(paragraph, locale)}>{t(paragraph, locale)}</p>
+            ))}
           </div>
         </section>
         <section className="case-section" id="result">
           <p className="case-chapter__eyebrow">{copy.result}</p>
           <div>
             <h2 className="case-chapter__title">{t(item.resultTitle, locale)}</h2>
-            <p>{t(item.result, locale)}</p>
+            {item.resultBody.map((paragraph) => (
+              <p key={t(paragraph, locale)}>{t(paragraph, locale)}</p>
+            ))}
             {item.href ? (
               <a className="glossy glossy--blue case-link" href={item.href} target="_blank" rel="noopener noreferrer">
                 {item.hrefLabel ? t(item.hrefLabel, locale) : item.href}

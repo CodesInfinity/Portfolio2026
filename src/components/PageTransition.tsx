@@ -32,6 +32,10 @@ function wantsScreenFade(from: string, to: string) {
   return isCasePath(from) || isCasePath(to)
 }
 
+function prefersSimpleMotion() {
+  return window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
+}
+
 function ease(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 }
@@ -86,6 +90,7 @@ export function PageTransition() {
       const url = new URL(link.href, window.location.origin)
       if (url.origin !== window.location.origin) return
       if (url.pathname === pathname && url.search === window.location.search) return
+      if (prefersSimpleMotion()) return
       if (!wantsScreenFade(pathname, url.pathname)) return
       event.preventDefault()
       event.stopPropagation()
@@ -94,6 +99,7 @@ export function PageTransition() {
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !isCasePath(pathname) || fadeNav.current) return
+      if (prefersSimpleMotion()) return
       event.preventDefault()
       event.stopImmediatePropagation()
       startFade('/work')
@@ -239,6 +245,9 @@ export function PageTransition() {
     if (prevPath.current !== pathname) {
       const from = prevPath.current
       prevPath.current = pathname
+      if (prefersSimpleMotion()) {
+        return
+      }
       if (fadeNav.current || wantsScreenFade(from, pathname)) {
         playFadeIn()
       } else if (routeIndex(from) !== routeIndex(pathname)) {

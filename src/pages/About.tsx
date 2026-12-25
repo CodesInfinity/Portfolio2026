@@ -208,37 +208,47 @@ export function AboutPage() {
 
         <section className="about__row" aria-label={copy.stackTitle}>
           <h2 className="label">{copy.stackTitle}</h2>
-          <button
-            ref={folderRef}
-            className={`folder${openTool ? ' is-open' : ''}`}
-            type="button"
-            aria-expanded={openTool}
-            aria-label={copy.stackTitle}
-            onClick={() => setOpenTool((value) => !value)}
-          >
-            <div className="folder__back" />
-            <div className="folder__items" aria-hidden="true">
+          <div>
+            <button
+              ref={folderRef}
+              className={`folder${openTool ? ' is-open' : ''}`}
+              type="button"
+              aria-expanded={openTool}
+              aria-label={copy.stackTitle}
+              onClick={() => setOpenTool((value) => !value)}
+            >
+              <div className="folder__back" />
+              <div className="folder__items" aria-hidden="true">
+                {TOOLS.map((tool) => (
+                  <figure
+                    key={tool.name}
+                    className="folder__item"
+                    style={{
+                      ['--x' as string]: tool.x,
+                      ['--r' as string]: tool.r,
+                      ['--y' as string]: tool.y,
+                      ['--w' as string]: tool.w,
+                    }}
+                  >
+                    <img src={tool.src} alt="" draggable={false} />
+                    <figcaption>{tool.name}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="folder__front">
+                <span className="folder__name">{copy.toolkitName}</span>
+                <span className="folder__count">{copy.toolkitCount}</span>
+              </div>
+            </button>
+            <ul className="toolkit-grid">
               {TOOLS.map((tool) => (
-                <figure
-                  key={tool.name}
-                  className="folder__item"
-                  style={{
-                    ['--x' as string]: tool.x,
-                    ['--r' as string]: tool.r,
-                    ['--y' as string]: tool.y,
-                    ['--w' as string]: tool.w,
-                  }}
-                >
-                  <img src={tool.src} alt="" draggable={false} />
-                  <figcaption>{tool.name}</figcaption>
-                </figure>
+                <li key={tool.name}>
+                  <img src={tool.src} alt="" />
+                  <span>{tool.name}</span>
+                </li>
               ))}
-            </div>
-            <div className="folder__front">
-              <span className="folder__name">{copy.toolkitName}</span>
-              <span className="folder__count">{copy.toolkitCount}</span>
-            </div>
-          </button>
+            </ul>
+          </div>
         </section>
 
         <section className="about__row" aria-label={copy.experienceTitle}>

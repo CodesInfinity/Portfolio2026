@@ -59,6 +59,7 @@ export function WorkGrid({ reveal = false, kind }: { reveal?: boolean; kind?: (t
             <b>{t(item.title, locale)}</b>
             <em>{item.year}</em>
             <span className="work__role">{t(item.disciplines, locale)}</span>
+            <span className="work__summary">{t(item.summary, locale)}</span>
           </span>
           <i className="work__sel" aria-hidden="true">
             <b />

@@ -41,6 +41,7 @@ export function HomeLoader() {
 
   return (
     <div className={`home-loader${leaving ? ' is-leaving' : ''}`} aria-hidden="true">
+      <p className="home-loader__brand">Agustín Rodríguez</p>
       <div className="home-loader__frame">
         <span className="home-loader__label">Home</span>
         <i className="home-loader__h home-loader__h--tl" />

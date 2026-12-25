@@ -17,6 +17,18 @@ const CHAOS_BITS = [
   { src: '/objects/orange.webp', x: 44, y: 3, w: 72 },
 ] as const
 
+const CHAOS_BITS_MOBILE = [
+  { src: '/objects/notion.webp', x: 78, y: 28, w: 48 },
+  { src: '/objects/supabase.webp', x: 84, y: 6, w: 46 },
+  { src: '/objects/python.webp', x: 2, y: 74, w: 48 },
+  { src: '/objects/apple.webp', x: 82, y: 74, w: 50 },
+  { src: '/objects/orange.webp', x: 8, y: 2, w: 44 },
+] as const
+
+function chaosBits() {
+  return window.matchMedia('(max-width: 760px)').matches ? CHAOS_BITS_MOBILE : CHAOS_BITS
+}
+
 type ChaosKey = (typeof TARGETS)[number]
 
 export function startChaos() {
@@ -43,6 +55,7 @@ export function ChaosLayer() {
 
   useEffect(() => {
     const onStart = () => {
+      if (window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) return
       if (location.pathname !== '/') {
         pending.current = true
         navigate('/')
@@ -144,7 +157,7 @@ export function ChaosLayer() {
     if (phase === 'idle') return
     bits.current.forEach((node, index) => {
       if (!node) return
-      const item = CHAOS_BITS[index]
+      const item = chaosBits()[index]
       const offset = bitOffset.current[index] ?? { x: 0, y: 0 }
       const x = (item.x / 100) * window.innerWidth + offset.x
       const y = (item.y / 100) * window.innerHeight + offset.y
@@ -178,7 +191,7 @@ export function ChaosLayer() {
       })
       bits.current.forEach((node, index) => {
         if (!node) return
-        const item = CHAOS_BITS[index]
+        const item = chaosBits()[index]
         const offset = bitOffset.current[index] ?? { x: 0, y: 0 }
         const dragging = bitDrag.current?.index === index
         const bob = dragging ? 0 : Math.sin(time / 780 + index) * 10
@@ -238,7 +251,7 @@ export function ChaosLayer() {
 
   return (
     <div className="chaos" aria-live="polite">
-      {CHAOS_BITS.map((item, index) => (
+      {chaosBits().map((item, index) => (
         <img
           key={item.src}
           ref={(node) => {
